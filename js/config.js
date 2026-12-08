@@ -6,8 +6,9 @@ window.PLENER_CONFIG = {
   hero: {
     // ID filmu YouTube na wejście (desktop i mobile).
     // W styczniu można tu wpisać ID nowego filmu z auta demo 4x4.
+    // startSeconds: 5 pomija niemiecki napis początkowy, a utrzymuje szybki start.
     youtubeId: 'nM0BGEZJUaM',
-    startSeconds: 16,
+    startSeconds: 5,
     videoTitle: 'Mercedes-Benz Sprinter 4x4 - prezentacja terenowo-zimowa',
     posterImage: 'img/interior/img-5686.jpg'
   },

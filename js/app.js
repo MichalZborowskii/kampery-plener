@@ -1,10 +1,11 @@
-/* Kampery Plener - logika UI, hero YouTube na desktop i mobile, konfigurator pakietów, lightbox */
+/* Kampery Plener - logika UI, hero YouTube na desktop i mobile, konfigurator, serwis i akcesoria */
 (function () {
   'use strict';
 
   var CFG = window.PLENER_CONFIG || {};
   var DATA = window.PLENER_DATA || {};
   var STORAGE_KEY = 'plener_configurator_draft_v1';
+  var ACCESSORY_STORAGE_KEY = 'plener_accessory_draft_v1';
   var YT_ORIGIN = 'https://www.youtube.com';
   var pauseHeroForModal = null;
 
@@ -31,6 +32,11 @@
 
   function byId(id) {
     return document.getElementById(id);
+  }
+
+  function getSafeContactEmail() {
+    var rawEmail = (CFG.contact && CFG.contact.email) || 'plener@kamperyplener.pl';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail) ? rawEmail : 'plener@kamperyplener.pl';
   }
 
   /* ========================================================================
@@ -73,7 +79,7 @@
   }
 
   /* ========================================================================
-     HERO YOUTUBE VIDEO (DESKTOP FULL-BLEED + MOBILE 16:9 STAGE)
+     HERO YOUTUBE VIDEO (INSTANT AUTOPLAY DESKTOP + MOBILE, CLEAN CROP)
      ======================================================================== */
   function initHeroYouTube() {
     var stage = byId('hero-yt-box');
@@ -81,42 +87,53 @@
 
     var videoId = CFG.hero.youtubeId;
     var startSec = Number(CFG.hero.startSeconds || 0);
+    var posterEl = byId('hero-poster');
     var muteBtn = byId('hero-mute-btn');
     var playBtn = byId('hero-play-btn');
     var fullBtn = byId('hero-full-btn');
 
-    var params = new URLSearchParams({
-      autoplay: '1',
-      mute: '1',
-      playsinline: '1',
-      loop: '1',
-      playlist: videoId,
-      controls: '0',
-      rel: '0',
-      modestbranding: '1',
-      iv_load_policy: '3',
-      disablekb: '1',
-      enablejsapi: '1'
-    });
-    if (startSec > 0) {
-      params.set('start', String(startSec));
+    var iframe = byId('hero-yt-iframe');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.id = 'hero-yt-iframe';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('playsinline', '1');
+      stage.appendChild(iframe);
     }
 
-    var iframe = document.createElement('iframe');
-    iframe.id = 'hero-yt-iframe';
-    iframe.src = YT_ORIGIN + '/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
-    iframe.title = CFG.hero.videoTitle || 'Kampery Plener 4x4 - film';
-    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-    iframe.setAttribute('allowfullscreen', '');
-    iframe.setAttribute('playsinline', '1');
-    stage.appendChild(iframe);
+    var currentSrc = iframe.getAttribute('src') || '';
+    if (!currentSrc || currentSrc.indexOf('/embed/' + videoId) < 0) {
+      var params = new URLSearchParams({
+        autoplay: '1',
+        mute: '1',
+        playsinline: '1',
+        loop: '1',
+        playlist: videoId,
+        controls: '0',
+        rel: '0',
+        modestbranding: '1',
+        iv_load_policy: '3',
+        fs: '0',
+        disablekb: '1',
+        enablejsapi: '1'
+      });
+      if (startSec > 0) params.set('start', String(startSec));
+      iframe.src = YT_ORIGIN + '/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+      iframe.title = CFG.hero.videoTitle || 'Kampery Plener 4x4 - film';
+    }
 
     var player = null;
     var isMuted = true;
     var isPlaying = true;
-    var revealFallback = setTimeout(function () {
-      stage.classList.add('is-playing');
-    }, 3500);
+
+    function hidePoster() {
+      if (posterEl) posterEl.classList.add('is-hidden');
+    }
+
+    // Długi timeout awaryjny tylko gdyby iframe_api było zablokowane,
+    // żeby nigdy nie odsłaniać czarnego spinnera podczas buforowania.
+    var posterRevealTimer = setTimeout(hidePoster, 8500);
 
     function updateButtons() {
       if (muteBtn) {
@@ -146,19 +163,28 @@
         events: {
           onReady: function (e) {
             e.target.mute();
-            e.target.playVideo();
+            var st = typeof e.target.getPlayerState === 'function' ? e.target.getPlayerState() : -1;
+            if (typeof YT !== 'undefined' && YT.PlayerState && st === YT.PlayerState.PLAYING) {
+              clearTimeout(posterRevealTimer);
+              hidePoster();
+              isPlaying = true;
+            } else {
+              e.target.playVideo();
+            }
             isMuted = true;
             updateButtons();
           },
           onStateChange: function (e) {
             if (typeof YT !== 'undefined' && YT.PlayerState) {
               if (e.data === YT.PlayerState.PLAYING) {
-                clearTimeout(revealFallback);
-                stage.classList.add('is-playing');
+                clearTimeout(posterRevealTimer);
+                hidePoster();
                 isPlaying = true;
+              } else if (e.data === YT.PlayerState.PAUSED) {
+                isPlaying = false;
+              } else if (e.data === YT.PlayerState.ENDED) {
+                e.target.playVideo();
               }
-              if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.UNSTARTED) isPlaying = false;
-              if (e.data === YT.PlayerState.ENDED) e.target.playVideo();
               updateButtons();
             }
           }
@@ -189,6 +215,15 @@
         document.head.appendChild(tag);
       }
     }
+
+    // Fallback dla trybu oszczędzania baterii iOS / restrykcji autoplay
+    var kickPlay = function () {
+      sendCommand('mute');
+      sendCommand('playVideo');
+      setTimeout(hidePoster, 1400);
+    };
+    document.addEventListener('touchstart', kickPlay, { once: true, passive: true });
+    document.addEventListener('pointerdown', kickPlay, { once: true, passive: true });
 
     if (muteBtn) {
       muteBtn.addEventListener('click', function () {
@@ -482,19 +517,23 @@
   }
 
   /* ========================================================================
-     GALLERY + LIGHTBOX
+     GALLERY + LIGHTBOX (SUPPORTS REALIZACJE AND SERWIS GALLERY)
      ======================================================================== */
   function initGallery() {
     var slot = byId('gallery-grid');
     var filterBar = byId('gallery-filter');
-    if (!slot || !DATA.gallery) return;
+    if (!slot) return;
+
+    var sourceKey = slot.dataset.source === 'service' ? 'serviceGallery' : 'gallery';
+    var itemsSource = DATA[sourceKey] || [];
+    if (!itemsSource.length) return;
 
     var limit = parseInt(slot.dataset.limit || '0', 10);
     var currentFilter = 'all';
     var visibleItems = [];
 
     function render() {
-      var list = DATA.gallery.filter(function (g) {
+      var list = itemsSource.filter(function (g) {
         if (currentFilter === 'all') return true;
         return g.group === currentFilter;
       });
@@ -588,6 +627,198 @@
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showSlide(activeIdx - 1);
       if (e.key === 'ArrowRight') showSlide(activeIdx + 1);
+    });
+
+    render();
+  }
+
+  /* ========================================================================
+     SERWIS KAMPERÓW (serwis.html)
+     ======================================================================== */
+  function initServicePage() {
+    var groupsSlot = byId('service-groups-grid');
+    var brandsSlot = byId('service-brands-chips');
+    var checksSlot = byId('service-checks-grid');
+    var form = byId('service-quote-form');
+
+    if (groupsSlot && DATA.serviceGroups) {
+      groupsSlot.innerHTML = DATA.serviceGroups.map(function (g) {
+        var lis = g.items.map(function (item) {
+          return '<li>' + escapeHtml(item) + '</li>';
+        }).join('');
+        return '<article class="service-group-card">' +
+          '<span class="service-num">' + escapeHtml(g.num) + '</span>' +
+          '<h3>' + escapeHtml(g.title) + '</h3>' +
+          '<ul>' + lis + '</ul>' +
+        '</article>';
+      }).join('');
+    }
+
+    if (brandsSlot && DATA.serviceBrands) {
+      brandsSlot.innerHTML = DATA.serviceBrands.map(function (b) {
+        return '<span class="brand-chip">' + escapeHtml(b) + '</span>';
+      }).join('');
+    }
+
+    if (checksSlot && DATA.serviceGroups) {
+      var allServices = [];
+      DATA.serviceGroups.forEach(function (g) {
+        g.items.forEach(function (item) { allServices.push(item); });
+      });
+      allServices.push('Przegląd przedsezonowy lub coroczny kampera/przyczepy');
+      allServices.push('Przegląd instalacji gazowej zakończony certyfikatem');
+
+      checksSlot.innerHTML = allServices.map(function (svc, idx) {
+        return '<label class="service-check-item">' +
+          '<input type="checkbox" name="srv" value="' + escapeHtml(svc) + '" id="srv-chk-' + idx + '">' +
+          '<span>' + escapeHtml(svc) + '</span>' +
+        '</label>';
+      }).join('');
+    }
+
+    if (form) {
+      var nameEl = byId('srv-name');
+      var emailEl = byId('srv-email');
+      var phoneEl = byId('srv-phone');
+      var infoEl = byId('srv-info');
+      var noticeEl = byId('srv-notice');
+      var mailtoEl = byId('srv-mailto');
+      var copyEl = byId('srv-copy');
+
+      function composeServicePayload() {
+        var checked = Array.prototype.slice.call(form.querySelectorAll('input[name="srv"]:checked'))
+          .map(function (cb) { return '- ' + cb.value; });
+        var name = nameEl ? nameEl.value.trim() : '';
+        var mail = emailEl ? emailEl.value.trim() : '';
+        var phone = phoneEl ? phoneEl.value.trim() : '';
+        var info = infoEl ? infoEl.value.trim() : '';
+        var lines = [
+          'Zapytanie o wycenę usługi serwisowej (Kampery Plener):',
+          'Imię i nazwisko / nazwa: ' + name,
+          'E-mail: ' + mail
+        ];
+        if (phone) lines.push('Telefon: ' + phone);
+        lines.push('');
+        lines.push('Wybrane usługi serwisowe:');
+        if (checked.length) {
+          lines = lines.concat(checked);
+        } else {
+          lines.push('- Nie zaznaczono konkretnej pozycji (opis w uwagach)');
+        }
+        if (info) {
+          lines.push('');
+          lines.push('Dodatkowe informacje (model kampera/przyczepy, rocznik):');
+          lines.push(info);
+        }
+        return {
+          name: name,
+          fullText: lines.join('\n')
+        };
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var p = composeServicePayload();
+        var cleanEmail = getSafeContactEmail();
+        var subject = 'Wycena serwisu kampera Plener - ' + (p.name || 'Klient');
+        if (mailtoEl) {
+          mailtoEl.href = 'mailto:' + cleanEmail +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(p.fullText);
+        }
+        if (noticeEl) noticeEl.hidden = false;
+      });
+
+      if (copyEl) {
+        copyEl.addEventListener('click', function () {
+          var p = composeServicePayload();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(p.fullText).then(function () {
+              copyEl.textContent = 'Skopiowano treść';
+            }).catch(function () {
+              copyEl.textContent = 'Zaznacz i skopiuj ręcznie';
+            });
+          }
+        });
+      }
+    }
+  }
+
+  /* ========================================================================
+     AKCESORIA Z MONTAŻEM (akcesoria.html)
+     ======================================================================== */
+  function initAccessoriesPage() {
+    var grid = byId('accessories-grid');
+    var filterBar = byId('accessories-filter');
+    if (!grid || !DATA.accessories) return;
+
+    var currentFilter = 'all';
+
+    function render() {
+      var list = DATA.accessories.filter(function (a) {
+        if (currentFilter === 'all') return true;
+        return a.category === currentFilter;
+      });
+
+      grid.innerHTML = list.map(function (item) {
+        return '<article class="acc-card">' +
+          '<div class="acc-media">' +
+            '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async">' +
+          '</div>' +
+          '<div class="acc-body">' +
+            '<span class="acc-cat">' + escapeHtml(item.categoryLabel) + '</span>' +
+            '<h3>' + escapeHtml(item.title) + '</h3>' +
+            '<div class="acc-price-row">' +
+              '<span class="acc-price mono">' + escapeHtml(item.price) + '</span>' +
+              '<span class="acc-price-type">' + escapeHtml(item.priceType) + '</span>' +
+            '</div>' +
+            '<p class="acc-desc">' + escapeHtml(item.desc) + '</p>' +
+            '<div class="acc-actions">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-acc-order="' + escapeHtml(item.id) + '">Zamawiam / Zapytaj</button>' +
+              '<a class="btn btn-ghost-light btn-sm" href="tel:+48517170021">Zadzwoń</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    if (filterBar) {
+      filterBar.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        filterBar.querySelectorAll('[data-filter]').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        render();
+      });
+    }
+
+    grid.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-acc-order]');
+      if (!btn) return;
+      var accId = btn.dataset.accOrder;
+      var found = DATA.accessories.find(function (a) { return a.id === accId; });
+      if (found) {
+        var msg = [
+          'Zapytanie / zamówienie akcesorium z katalogu Kampery Plener:',
+          'Produkt: ' + found.title,
+          'Cena katalogowa: ' + found.price + ' (' + found.priceType + ')',
+          'Kategoria: ' + found.categoryLabel,
+          '',
+          'Proszę o informację o dostępności oraz możliwym terminie montażu w serwisie (ul. Stawowa 18, Wrocław).'
+        ].join('\n');
+        try {
+          sessionStorage.setItem(ACCESSORY_STORAGE_KEY, msg);
+        } catch (err) {
+          // Ignore storage error
+        }
+      }
+      window.location.href = 'kontakt.html?from=akcesoria';
     });
 
     render();
@@ -960,7 +1191,7 @@
   }
 
   /* ========================================================================
-     CONTACT FORM + PREFILL FROM CONFIGURATOR
+     CONTACT FORM + PREFILL FROM CONFIGURATOR OR AKCESORIA
      ======================================================================== */
   function initContactForm() {
     var form = byId('contact-form');
@@ -976,12 +1207,29 @@
     var prefillBadge = byId('contact-prefill-badge');
 
     var params = new URLSearchParams(window.location.search);
-    if (params.get('from') === 'konfigurator' && msgInput && !msgInput.value.trim()) {
+    var fromParam = params.get('from');
+    if (fromParam === 'konfigurator' && msgInput && !msgInput.value.trim()) {
       try {
         var saved = sessionStorage.getItem(STORAGE_KEY);
         if (saved) {
           msgInput.value = saved;
-          if (prefillBadge) prefillBadge.hidden = false;
+          if (prefillBadge) {
+            prefillBadge.textContent = 'Wczytano Twoją konfigurację z konfiguratora pakietów. Uzupełnij imię oraz e-mail i wyślij zapytanie.';
+            prefillBadge.hidden = false;
+          }
+        }
+      } catch (err) {
+        // Ignore storage error
+      }
+    } else if (fromParam === 'akcesoria' && msgInput && !msgInput.value.trim()) {
+      try {
+        var savedAcc = sessionStorage.getItem(ACCESSORY_STORAGE_KEY);
+        if (savedAcc) {
+          msgInput.value = savedAcc;
+          if (prefillBadge) {
+            prefillBadge.textContent = 'Wczytano wybrane akcesorium z katalogu. Uzupełnij swoje dane i wyślij zapytanie o dostępność lub termin montażu.';
+            prefillBadge.hidden = false;
+          }
         }
       } catch (err) {
         // Ignore storage error
@@ -1010,8 +1258,7 @@
         return;
       }
       var p = composePayload();
-      var rawEmail = (CFG.contact && CFG.contact.email) || 'plener@kamperyplener.pl';
-      var cleanEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail) ? rawEmail : 'plener@kamperyplener.pl';
+      var cleanEmail = getSafeContactEmail();
       var subject = 'Zapytanie o wycenę kampera Plener - ' + (p.name || 'Klient');
       var mailHref = 'mailto:' + cleanEmail +
         '?subject=' + encodeURIComponent(subject) +
@@ -1046,6 +1293,8 @@
     initModelsSection();
     initVideosSection();
     initGallery();
+    initServicePage();
+    initAccessoriesPage();
     initConfigurator();
     initContactForm();
   });

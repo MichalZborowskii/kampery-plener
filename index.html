@@ -7,6 +7,8 @@
   <title>Kampery Plener - Budowa, zabudowa i sprzedaż kampervanów 4x4</title>
   <meta name="description" content="Kampery Plener we Wrocławiu-Wróblowicach. Budowa, zabudowa i sprzedaż całorocznych kampervanów 4x4 na bazie Mercedes Sprinter i MAN TGE.">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -24,8 +26,9 @@
       <nav aria-label="Główna nawigacja">
         <ul class="nav-list">
           <li><a href="oferta.html">Oferta</a></li>
-          <li><a href="specyfikacja.html">Specyfikacja</a></li>
-          <li><a href="specyfikacja.html#konfigurator">Konfigurator</a></li>
+          <li><a href="specyfikacja.html">Konfigurator</a></li>
+          <li><a href="serwis.html">Serwis</a></li>
+          <li><a href="akcesoria.html">Akcesoria</a></li>
           <li><a href="realizacje.html">Realizacje</a></li>
           <li><a href="o-nas.html">O Nas</a></li>
           <li><a href="faq.html">FAQ</a></li>
@@ -57,8 +60,9 @@
       <ul class="mobile-nav">
         <li><a href="index.html" aria-current="page">Start</a></li>
         <li><a href="oferta.html">Oferta</a></li>
-        <li><a href="specyfikacja.html">Specyfikacja</a></li>
-        <li><a href="specyfikacja.html#konfigurator">Konfigurator 4x4</a></li>
+        <li><a href="specyfikacja.html">Specyfikacja i Konfigurator</a></li>
+        <li><a href="serwis.html">Serwis kamperów</a></li>
+        <li><a href="akcesoria.html">Akcesoria z montażem</a></li>
         <li><a href="realizacje.html">Realizacje</a></li>
         <li><a href="o-nas.html">O Nas</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -75,8 +79,10 @@
     <!-- 1. HERO Z FILMEM YOUTUBE (MOBILE 16:9 STAGE + DESKTOP FULL-BLEED) -->
     <section class="hero-cinema" aria-label="Prezentacja Kampery Plener 4x4">
       <div class="hero-media-stage">
-        <img class="hero-poster" src="img/interior/img-5686.jpg" alt="Kampervan Plener na moście w terenie">
-        <div id="hero-yt-box" class="hero-yt-box"></div>
+        <div id="hero-yt-box" class="hero-yt-box">
+          <iframe id="hero-yt-iframe" src="https://www.youtube.com/embed/nM0BGEZJUaM?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=nM0BGEZJUaM&amp;controls=0&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;fs=0&amp;disablekb=1&amp;enablejsapi=1&amp;start=5" title="Mercedes-Benz Sprinter 4x4 - prezentacja terenowo-zimowa" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="eager" allowfullscreen playsinline="1"></iframe>
+        </div>
+        <img id="hero-poster" class="hero-poster" src="img/interior/img-5686.jpg" alt="Kampervan Plener na moście w terenie">
         <div class="hero-scrim"></div>
         <div class="hero-controls">
           <button id="hero-mute-btn" class="video-ctrl-btn" type="button" aria-pressed="false">Włącz dźwięk</button>
@@ -205,6 +211,59 @@
       </div>
     </section>
 
+    <!-- 5B. SERWIS I AKCESORIA Z MONTAŻEM -->
+    <section class="section theme-light" aria-labelledby="sec-service-acc" style="border-top: 1px solid var(--light-border);">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Warsztat i doposażenie</p>
+            <h2 id="sec-service-acc">Autoryzowany serwis i akcesoria z montażem</h2>
+            <p class="section-lead">Prowadzimy autoryzowany serwis Truma, Dometic i Bear-Lock. Zamów doposażenie albo umów przegląd i montaż we Wrocławiu-Wróblowicach.</p>
+          </div>
+        </div>
+
+        <div class="service-acc-grid">
+          <article class="service-acc-card">
+            <div class="service-acc-img">
+              <img src="img/serwis/serwis-01.jpg" alt="Autoryzowany serwis kamperów i przyczep Plener" loading="lazy" decoding="async">
+            </div>
+            <div class="service-acc-body">
+              <span class="service-num">AUTORYZACJA TRUMA / DOMETIC / BEAR-LOCK</span>
+              <h3>Serwis kamperów i przyczep</h3>
+              <p>Montaż wyposażenia kupionego u nas lub dostarczonego przez klienta oraz przeglądy okresowe i gazowe.</p>
+              <ul class="service-acc-list">
+                <li>15 usług montażowych (markizy, solary, klima, GAS BANK, zawieszenia)</li>
+                <li>Przeglądy przedsezonowe i instalacje gazowe z certyfikatem</li>
+                <li>Dystrybucja 13 wiodących marek branży caravaningowej</li>
+              </ul>
+              <div class="mt-16">
+                <a class="btn btn-primary btn-sm" href="serwis.html">Zobacz ofertę serwisu</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-acc-card">
+            <div class="service-acc-img">
+              <img src="img/akcesoria/akc-09.jpg" alt="Akumulatory LiFePO4, zabezpieczenia GPS i klimatyzatory z montażem" loading="lazy" decoding="async" style="object-fit: contain; background: #ffffff;">
+            </div>
+            <div class="service-acc-body">
+              <span class="service-num">22 PRODUKTY Z JAWNYMI CENAMI</span>
+              <h3>Akcesoria z montażem</h3>
+              <p>Gotowe zestawy doposażenia dla kamperów, vanów i przyczep z możliwością montażu na naszym stanowisku.</p>
+              <ul class="service-acc-list">
+                <li>Alarmy GPS Sirius oraz blokady kierownicy i skrzyni biegów</li>
+                <li>System poziomowania MA-VE, zawieszenia pneumatyczne i namioty dachowe</li>
+                <li>Akumulatory LiFePO4 (100-200 Ah) oraz klimatyzatory Dometic i Sinclair</li>
+              </ul>
+              <div class="mt-16">
+                <a class="btn btn-primary btn-sm" href="akcesoria.html">Zobacz katalog akcesoriów</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. REALIZACJE 4x4 & MAN (CIEMNA STREFA) -->
     <section class="section theme-dark" aria-labelledby="sec-realizations">
       <div class="wrap">
@@ -278,6 +337,8 @@
           <ul class="footer-links">
             <li><a href="oferta.html">Oferta</a></li>
             <li><a href="specyfikacja.html">Specyfikacja i konfigurator</a></li>
+            <li><a href="serwis.html">Serwis kamperów</a></li>
+            <li><a href="akcesoria.html">Akcesoria z montażem</a></li>
             <li><a href="realizacje.html">Realizacje</a></li>
             <li><a href="o-nas.html">O Nas</a></li>
             <li><a href="faq.html">FAQ</a></li>

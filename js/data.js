@@ -671,5 +671,335 @@ window.PLENER_DATA = {
       q: 'Czy sprzedajecie gotowe kampery?',
       a: 'Tak, w naszej ofercie znajdują się gotowe kampervany premium. Sprawdź naszą stronę realizacji lub skontaktuj się po aktualną dostępność.'
     }
+  ],
+
+  serviceGroups: [
+    {
+      num: '01',
+      title: 'Zewnętrze, solary i energia',
+      items: [
+        'Montaż markiz do kamperów i przyczep kempingowych',
+        'Montaż instalacji fotowoltaicznych w kamperach i przyczepach kempingowych',
+        'Montaż lub wymiana akumulatorów we wszystkich technologiach',
+        'Montaż przetwornic 12 V / 230 V',
+        'Montaż dodatkowych instalacji akumulatorowych'
+      ]
+    },
+    {
+      num: '02',
+      title: 'Komfort, gaz, woda i klima',
+      items: [
+        'Montaż klimatyzacji dachowych i podławkowych',
+        'Montaż instalacji GAS BANK i systemów Dual Control',
+        'Montaż piekarników w kamperach i przyczepach',
+        'Montaż gniazd zewnętrznych gazu',
+        'Montaż pryszniców zewnętrznych'
+      ]
+    },
+    {
+      num: '03',
+      title: 'Podwozie, okna i multimedia',
+      items: [
+        'Montaż systemów zawieszeń pneumatycznych tylnej osi w kamperach',
+        'Montaż routerów Wi-Fi',
+        'Montaż okien dachowych i bocznych',
+        'Montaż systemów TV SAT i DVB-T',
+        'Montaż dodatkowych wyjść prądowych na zewnątrz kampera lub przyczepy'
+      ]
+    }
+  ],
+
+  serviceBrands: [
+    'Dometic', 'Truma', 'Sinclair', 'Kampa', 'Berger', 'Fiamma',
+    'Webasto', 'AZO Digital', 'VOLT', 'Thule', 'Reimo', 'MTT System', 'System MA-VE'
+  ],
+
+  serviceGallery: [
+    {
+      id: 'sg1',
+      group: 'serwis',
+      groupLabel: 'Prace montażowe',
+      title: 'Montaż wyposażenia i elementów wnętrza na stanowisku serwisowym',
+      src: 'img/serwis/serwis-01.jpg'
+    },
+    {
+      id: 'sg2',
+      group: 'serwis',
+      groupLabel: 'Prace montażowe',
+      title: 'Instalacja i dopasowanie stolika oraz systemów zabudowy',
+      src: 'img/serwis/serwis-02.jpg'
+    },
+    {
+      id: 'sg3',
+      group: 'serwis',
+      groupLabel: 'Zabudowa serwisowa',
+      title: 'Prace stolarsko-montażowe w strefie mieszkalnej kampera',
+      src: 'img/serwis/serwis-03.jpg'
+    },
+    {
+      id: 'sg4',
+      group: 'serwis',
+      groupLabel: 'Instalacje wewnętrzne',
+      title: 'Dopasowanie podzespołów i prowadzenie instalacji',
+      src: 'img/serwis/serwis-04.jpg'
+    },
+    {
+      id: 'sg5',
+      group: 'serwis',
+      groupLabel: 'Serwis kamperów',
+      title: 'Modernizacja i przegląd zabudowy kampera',
+      src: 'img/serwis/serwis-05.jpg'
+    },
+    {
+      id: 'sg6',
+      group: 'serwis',
+      groupLabel: 'Warsztat Wrocław',
+      title: 'Prace serwisowe i kontrola połączeń w kamperze',
+      src: 'img/serwis/serwis-06.jpg'
+    },
+    {
+      id: 'sg7',
+      group: 'serwis',
+      groupLabel: 'Naprawy i diagnostyka',
+      title: 'Serwis podzespołów mechanicznych i zabudowy kempingowej',
+      src: 'img/serwis/serwis-07.jpg'
+    },
+    {
+      id: 'sg8',
+      group: 'serwis',
+      groupLabel: 'Autoryzowany serwis',
+      title: 'Szczegółowa weryfikacja i naprawa elementów wyposażenia',
+      src: 'img/serwis/serwis-08.jpg'
+    },
+    {
+      id: 'sg9',
+      group: 'serwis',
+      groupLabel: 'Zespół serwisowy',
+      title: 'Stanowisko serwisowe Kampery Plener we Wrocławiu-Wróblowicach',
+      src: 'img/serwis/serwis-09.jpg'
+    }
+  ],
+
+  accessories: [
+    {
+      id: 'acc-01',
+      category: 'zabezpieczenia',
+      categoryLabel: 'Zabezpieczenie kampera przed kradzieżą',
+      title: 'Alarm do kampera ze śledzeniem GPS',
+      price: '3 850,00 zł',
+      priceType: 'brutto',
+      desc: 'Autoalarm Sirius GPS z lokalizacją pojazdu i montażem w naszym serwisie.',
+      image: 'img/akcesoria/akc-01.jpg'
+    },
+    {
+      id: 'acc-02',
+      category: 'zabezpieczenia',
+      categoryLabel: 'Zabezpieczenie kampera przed kradzieżą',
+      title: 'Blokada kierownicy do kampera wraz z montażem',
+      price: '1 700,00 zł',
+      priceType: 'brutto',
+      desc: 'Mechaniczna blokada antykradzieżowa Bear-Lock z profesjonalnym montażem.',
+      image: 'img/akcesoria/akc-02.jpg'
+    },
+    {
+      id: 'acc-03',
+      category: 'zabezpieczenia',
+      categoryLabel: 'Zabezpieczenie kampera przed kradzieżą',
+      title: 'Blokada skrzyni biegów do kampera wraz z montażem',
+      price: '1 500,00 zł',
+      priceType: 'brutto',
+      desc: 'Trwałe zabezpieczenie mechaniczne skrzyni biegów dopasowane do bazy kampera.',
+      image: 'img/akcesoria/akc-03.jpg'
+    },
+    {
+      id: 'acc-04',
+      category: 'serwis-zawieszenie',
+      categoryLabel: 'Poziomowanie i zawieszenia',
+      title: 'System poziomowania hydraulicznego MA-VE',
+      price: '22 000,00 zł',
+      priceType: 'brutto + montaż',
+      desc: 'Automatyczny hydrauliczny system poziomowania kampera w każdych warunkach terenowych.',
+      image: 'img/akcesoria/akc-04.jpg'
+    },
+    {
+      id: 'acc-05',
+      category: 'serwis-zawieszenie',
+      categoryLabel: 'Poziomowanie i zawieszenia',
+      title: 'Montaż zawieszenia pneumatycznego do kampera',
+      price: '999,00 zł',
+      priceType: 'brutto (sam montaż)',
+      desc: 'Profesjonalny montaż układu pneumatycznego tylnej osi na stanowisku serwisowym.',
+      image: 'img/akcesoria/akc-05.jpg'
+    },
+    {
+      id: 'acc-06',
+      category: 'serwis-zawieszenie',
+      categoryLabel: 'Poziomowanie i zawieszenia',
+      title: 'Zawieszenie pneumatyczne do kampera FORD TRANSIT MK8',
+      price: '1 999,00 zł',
+      priceType: 'brutto',
+      desc: 'Zestaw pneumatyczny podnoszący stabilność jazdy i dopuszczalne obciążenie tylnej osi.',
+      image: 'img/akcesoria/akc-06.jpg'
+    },
+    {
+      id: 'acc-07',
+      category: 'serwis-zawieszenie',
+      categoryLabel: 'Poziomowanie i zawieszenia',
+      title: 'Zawieszenie pneumatyczne do kampera DUCATO, BOXER, JUMPER',
+      price: '1 999,00 zł',
+      priceType: 'brutto',
+      desc: 'Kompletne zawieszenie pneumatyczne dla najpopularniejszych podwozi kamperowych.',
+      image: 'img/akcesoria/akc-07.jpg'
+    },
+    {
+      id: 'acc-08',
+      category: 'serwis-zawieszenie',
+      categoryLabel: 'Przedsezonowy serwis',
+      title: 'Przegląd przedsezonowy kampera lub przyczepy',
+      price: '499,00 zł',
+      priceType: 'brutto',
+      desc: 'Przegląd przedsezonowy i coroczny instalacji, szczelności oraz podzespołów przed wyjazdem.',
+      image: 'img/akcesoria/akc-08.jpg'
+    },
+    {
+      id: 'acc-09',
+      category: 'akumulatory',
+      categoryLabel: 'Akumulatory LiFePO4',
+      title: 'Akumulator JLFP12-100B Enerblock 12V 100Ah LiFePO4',
+      price: '1 750,00 zł',
+      priceType: 'brutto',
+      desc: 'System BMS i komunikacja Bluetooth. Wyższa odporność na głębokie rozładowania niż AGM/GEL, bez efektu pamięci.',
+      image: 'img/akcesoria/akc-09.jpg'
+    },
+    {
+      id: 'acc-10',
+      category: 'akumulatory',
+      categoryLabel: 'Akumulatory LiFePO4',
+      title: 'Akumulator JLFP12-120B Enerblock 12V 120Ah LiFePO4 BMS 1536 Wh',
+      price: '2 299,00 zł',
+      priceType: 'brutto',
+      desc: 'Niska waga, szeroki zakres temperatur pracy, BMS i Bluetooth oraz szybkie ładowanie z zachowaniem pełnej pojemności.',
+      image: 'img/akcesoria/akc-10.jpg'
+    },
+    {
+      id: 'acc-11',
+      category: 'akumulatory',
+      categoryLabel: 'Akumulatory LiFePO4',
+      title: 'Akumulator LiFePO4 LP12-100 100Ah 12V 150A Bluetooth mata grzewcza',
+      price: '1 449,00 zł',
+      priceType: 'brutto',
+      desc: 'Zintegrowana mata grzewcza do bezpiecznego ładowania zimą, BMS 150 A i podgląd Bluetooth.',
+      image: 'img/akcesoria/akc-11.jpg'
+    },
+    {
+      id: 'acc-12',
+      category: 'akumulatory',
+      categoryLabel: 'Akumulatory LiFePO4',
+      title: 'Akumulator LiFePO4 LP12-150 150Ah 12V 150A Bluetooth mata grzewcza',
+      price: '1 999,00 zł',
+      priceType: 'brutto',
+      desc: 'Większa autonomia na wyjazdy off-grid: 150 Ah z matą grzewczą i modułem Bluetooth.',
+      image: 'img/akcesoria/akc-12.jpg'
+    },
+    {
+      id: 'acc-13',
+      category: 'akumulatory',
+      categoryLabel: 'Akumulatory LiFePO4',
+      title: 'Akumulator LiFePO4 LP12-200 200Ah 12V 150A Bluetooth mata grzewcza',
+      price: '2 749,00 zł',
+      priceType: 'brutto',
+      desc: 'Pojemny pakiet 200 Ah z matą grzewczą do pracy całorocznej i obsługą dużych odbiorników 230 V.',
+      image: 'img/akcesoria/akc-13.jpg'
+    },
+    {
+      id: 'acc-14',
+      category: 'namioty',
+      categoryLabel: 'Namioty dachowe',
+      title: 'Namiot dachowy do samochodu 2-osobowy',
+      price: '4 117,50 zł',
+      priceType: 'brutto',
+      desc: 'Lekki namiot dachowy dla 2 osób do montażu na aucie wyprawowym lub osobowym.',
+      image: 'img/akcesoria/akc-14.jpg'
+    },
+    {
+      id: 'acc-15',
+      category: 'namioty',
+      categoryLabel: 'Namioty dachowe',
+      title: 'Dragon Winch Namiot dachowy typu R do samochodu 2-osobowy',
+      price: '7 399,00 zł',
+      priceType: 'brutto',
+      desc: 'Aluminiowa konstrukcja, łatwy transport oraz wysokiej jakości wodoodporne materiały.',
+      image: 'img/akcesoria/akc-15.jpg'
+    },
+    {
+      id: 'acc-16',
+      category: 'namioty',
+      categoryLabel: 'Namioty dachowe',
+      title: 'Dragon Winch Namiot dachowy typu S do samochodu 2-osobowy',
+      price: '8 899,00 zł',
+      priceType: 'brutto',
+      desc: 'Wzmocniona aluminiowa obudowa i przestronne wnętrze sypialne dla 2 osób.',
+      image: 'img/akcesoria/akc-16.jpg'
+    },
+    {
+      id: 'acc-17',
+      category: 'klimatyzacja',
+      categoryLabel: 'Klimatyzacja i montaż',
+      title: 'Klimatyzator Dometic FreshJet FJX4 2200 wraz z montażem',
+      price: '9 999,00 zł',
+      priceType: 'brutto (z montażem)',
+      desc: 'Kompleksowy zakup i autoryzowany montaż dachowej klimatyzacji Dometic FJX4 2200.',
+      image: 'img/akcesoria/akc-17.jpg'
+    },
+    {
+      id: 'acc-18',
+      category: 'klimatyzacja',
+      categoryLabel: 'Klimatyzacja i montaż',
+      title: 'Klimatyzator Dometic FreshJet FJX7 2200',
+      price: '11 999,00 zł',
+      priceType: 'brutto',
+      desc: 'Cichy, wydajny klimatyzator inwerterowy nowej generacji z pompą ciepła.',
+      image: 'img/akcesoria/akc-18.jpg'
+    },
+    {
+      id: 'acc-19',
+      category: 'klimatyzacja',
+      categoryLabel: 'Klimatyzacja i montaż',
+      title: 'Montaż klimatyzacji w przyczepie lub kamperze',
+      price: '1 000 - 1 200 zł',
+      priceType: 'netto',
+      desc: 'Montaż w miejsce okna dachowego 40x40 cm: 1 000 zł netto. Z wycinaniem nowego otworu: 1 200 zł netto.',
+      image: 'img/akcesoria/akc-19.jpg'
+    },
+    {
+      id: 'acc-20',
+      category: 'klimatyzacja',
+      categoryLabel: 'Klimatyzacja i montaż',
+      title: 'Klimatyzator Sinclair ASV-35BS',
+      price: '4 799,00 zł',
+      priceType: 'brutto',
+      desc: 'Klimatyzator dachowy Sinclair przeznaczony do kamperów i przyczep kempingowych.',
+      image: 'img/akcesoria/akc-20.jpg'
+    },
+    {
+      id: 'acc-21',
+      category: 'klimatyzacja',
+      categoryLabel: 'Klimatyzacja i montaż',
+      title: 'Klimatyzator Sinclair ASV-35BIS',
+      price: '4 890,00 zł',
+      priceType: 'brutto',
+      desc: 'Wydajna wersja klimatyzatora dachowego Sinclair do większych pojazdów kempingowych.',
+      image: 'img/akcesoria/akc-21.jpg'
+    },
+    {
+      id: 'acc-22',
+      category: 'klimatyzacja',
+      categoryLabel: 'Klimatyzacja i montaż',
+      title: 'Klimatyzator Sinclair ASV-25BIS',
+      price: '4 699,00 zł',
+      priceType: 'brutto',
+      desc: 'Kompaktowy klimatyzator dachowy Sinclair do kampervanów i mniejszych przyczep.',
+      image: 'img/akcesoria/akc-22.jpg'
+    }
   ]
 };
