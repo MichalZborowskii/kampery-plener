@@ -3,6 +3,30 @@
    Zero long dashes, strict industrial grid, tabular numerals, high contrast.
    ========================================================================== */
 
+@font-face {
+  font-family: 'FK Grotesk';
+  src: url('../fonts/FKGrotesk-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FK Grotesk';
+  src: url('../fonts/FKGrotesk-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FK Grotesk';
+  src: url('../fonts/FKGrotesk-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --dark-bg: #0c1f12;
   --dark-surface: #132d1a;
@@ -26,9 +50,9 @@
   --accent-text: #ffffff;
   --forest-accent: #1b4723;
 
-  --font-display: 'Exo 2', system-ui, -apple-system, sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'FK Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'FK Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'FK Grotesk', system-ui, -apple-system, sans-serif;
 
   --container: 1280px;
   --header-h: 72px;
@@ -383,6 +407,12 @@ h4 {
   background: var(--accent);
 }
 
+.nav-link-shop::after {
+  content: ' ↗';
+  font-size: 11px;
+  opacity: 0.7;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -419,7 +449,11 @@ h4 {
   color: var(--dark-text);
 }
 
-@media (max-width: 1180px) and (min-width: 1024px) {
+@media (max-width: 1260px) and (min-width: 1024px) {
+  .nav-list {
+    gap: 13px;
+  }
+
   .header-phone span {
     display: none;
   }
@@ -2649,4 +2683,23 @@ h4 {
 
 .acc-actions .btn {
   flex: 1 1 130px;
+}
+
+.service-shop-note {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--light-border);
+  font-size: 13.5px;
+  color: var(--light-muted);
+}
+
+.service-shop-note a {
+  color: var(--dark-bg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.service-shop-note a:hover {
+  color: var(--accent-ink);
 }
