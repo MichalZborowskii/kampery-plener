@@ -20,17 +20,54 @@
         <img src="img/logo-plener.png" alt="Kampery Plener" width="144" height="48">
       </a>
 
-      <nav aria-label="Główna nawigacja">
+      <nav class="main-nav" aria-label="Główna nawigacja">
         <ul class="nav-list">
-          <li><a href="oferta.html">Oferta</a></li>
-          <li><a href="specyfikacja.html" aria-current="page">Konfigurator</a></li>
-          <li><a href="serwis.html">Serwis</a></li>
-          <li><a href="akcesoria.html">Akcesoria</a></li>
-          <li><a href="realizacje.html">Realizacje</a></li>
-          <li><a href="o-nas.html">O Nas</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a class=\"nav-link-shop\" href=\"https://sklep.kampery-klf24.pl/\" target=\"_blank\" rel=\"noopener noreferrer\">Sklep</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a class="nav-link" href="oferta.html">Oferta</a></li>
+          <li><a class="nav-link" href="specyfikacja.html" aria-current="page">Konfigurator</a></li>
+          <li><a class="nav-link" href="realizacje.html">Realizacje</a></li>
+          <li class="nav-item-has-menu">
+            <a class="nav-link nav-dropdown-trigger" href="serwis.html" aria-haspopup="true" aria-expanded="false">
+              <span>Serwis</span>
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="nav-dropdown" role="menu">
+              <a class="nav-dropdown-item" href="serwis.html" role="menuitem">
+                <span class="nav-dropdown-title">Autoryzowany serwis</span>
+                <span class="nav-dropdown-desc">Montaż, przeglądy gazowe, Truma i Dometic</span>
+              </a>
+              <a class="nav-dropdown-item" href="akcesoria.html" role="menuitem">
+                <span class="nav-dropdown-title">Akcesoria z montażem</span>
+                <span class="nav-dropdown-desc">LiFePO4, klimatyzacja, MA-VE i zabezpieczenia</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item-has-menu">
+            <a class="nav-link nav-dropdown-trigger" href="o-nas.html" aria-haspopup="true" aria-expanded="false">
+              <span>O nas</span>
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="nav-dropdown" role="menu">
+              <a class="nav-dropdown-item" href="o-nas.html" role="menuitem">
+                <span class="nav-dropdown-title">O naszej firmie</span>
+                <span class="nav-dropdown-desc">Warsztat, zespół i standard zabudowy 4x4</span>
+              </a>
+              <a class="nav-dropdown-item" href="faq.html" role="menuitem">
+                <span class="nav-dropdown-title">Najczęstsze pytania (FAQ)</span>
+                <span class="nav-dropdown-desc">Proces budowy, terminy i gwarancja</span>
+              </a>
+              <a class="nav-dropdown-item" href="kontakt.html" role="menuitem">
+                <span class="nav-dropdown-title">Kontakt i dojazd</span>
+                <span class="nav-dropdown-desc">Wrocław-Wróblowice, tel. i formularz</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-sep" aria-hidden="true"></li>
+          <li>
+            <a class="nav-link nav-link-shop" href="https://sklep.kampery-klf24.pl/" target="_blank" rel="noopener noreferrer">
+              <span>Sklep</span>
+              <svg class="nav-ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -41,7 +78,7 @@
           </svg>
           <span>+48 517 170 021</span>
         </a>
-        <a class="btn btn-primary btn-sm header-cta-desktop" href="#konfigurator">Konfiguruj</a>
+        <a class="btn btn-primary header-cta-desktop" href="kontakt.html">Zapytaj o wycenę</a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -64,7 +101,7 @@
         <li><a href="realizacje.html">Realizacje</a></li>
         <li><a href="o-nas.html">O Nas</a></li>
         <li><a href="faq.html">FAQ</a></li>
-        <li><a href=\"https://sklep.kampery-klf24.pl/\" target=\"_blank\" rel=\"noopener noreferrer\">Sklep z częściami</a></li>
+        <li><a href="https://sklep.kampery-klf24.pl/" target="_blank" rel="noopener noreferrer">Sklep z częściami</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
@@ -203,7 +240,7 @@
             <li><a href="realizacje.html">Realizacje</a></li>
             <li><a href="o-nas.html">O Nas</a></li>
             <li><a href="faq.html">FAQ</a></li>
-            <li><a href=\"https://sklep.kampery-klf24.pl/\" target=\"_blank\" rel=\"noopener noreferrer\">Sklep z częściami</a></li>
+            <li><a href="https://sklep.kampery-klf24.pl/" target="_blank" rel="noopener noreferrer">Sklep z częściami</a></li>
             <li><a href="kontakt.html">Kontakt</a></li>
           </ul>
         </div>

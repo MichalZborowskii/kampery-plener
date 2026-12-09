@@ -79,6 +79,50 @@
   }
 
   /* ========================================================================
+     DESKTOP HEADER SCROLL STATE & DROPDOWN MENUS
+     ======================================================================== */
+  function initDesktopNav() {
+    var header = document.querySelector('.site-header');
+    if (header) {
+      function syncScrollState() {
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+      }
+      syncScrollState();
+      window.addEventListener('scroll', syncScrollState, { passive: true });
+    }
+
+    var menuItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item-has-menu'));
+    if (!menuItems.length) return;
+
+    function setExpanded(item, expanded) {
+      item.classList.toggle('is-open', expanded);
+      var trigger = item.querySelector('.nav-dropdown-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+
+    menuItems.forEach(function (item) {
+      item.addEventListener('mouseenter', function () { setExpanded(item, true); });
+      item.addEventListener('mouseleave', function () { setExpanded(item, false); });
+      item.addEventListener('focusin', function () { setExpanded(item, true); });
+      item.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || !item.contains(e.relatedTarget)) {
+          setExpanded(item, false);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      menuItems.forEach(function (item) {
+        setExpanded(item, false);
+        if (item.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+      });
+    });
+  }
+
+  /* ========================================================================
      HERO YOUTUBE VIDEO (INSTANT AUTOPLAY DESKTOP + MOBILE, CLEAN CROP)
      ======================================================================== */
   function initHeroYouTube() {
@@ -1294,6 +1338,7 @@
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', function () {
     initMobileNav();
+    initDesktopNav();
     initVideoModal();
     initHeroYouTube();
     renderStaticCollections();
