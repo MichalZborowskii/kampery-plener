@@ -379,7 +379,7 @@
         return true;
       });
 
-      if (flagshipSlot && restSlot) {
+      if (currentFilter === 'all' && flagshipSlot && restSlot) {
         var top4x4 = list.filter(function (m) { return m.flagship; });
         var others = list.filter(function (m) { return !m.flagship; });
         flagshipSlot.style.display = top4x4.length ? '' : 'none';
@@ -387,6 +387,11 @@
         restSlot.style.display = others.length ? '' : 'none';
         restSlot.innerHTML = others.map(function (m) { return createModelCardHtml(m, isFull); }).join('');
       } else if (restSlot) {
+        if (flagshipSlot) {
+          flagshipSlot.style.display = 'none';
+          flagshipSlot.innerHTML = '';
+        }
+        restSlot.style.display = list.length ? '' : 'none';
         restSlot.innerHTML = list.map(function (m) { return createModelCardHtml(m, isFull); }).join('');
       }
     }
@@ -667,6 +672,7 @@
       });
       allServices.push('Przegląd przedsezonowy lub coroczny kampera/przyczepy');
       allServices.push('Przegląd instalacji gazowej zakończony certyfikatem');
+      allServices.push('Wymiana lub naprawa uszkodzonego wyposażenia / wycena indywidualna');
 
       checksSlot.innerHTML = allServices.map(function (svc, idx) {
         return '<label class="service-check-item">' +
@@ -763,6 +769,7 @@
         if (currentFilter === 'all') return true;
         return a.category === currentFilter;
       });
+      grid.dataset.count = String(list.length);
 
       grid.innerHTML = list.map(function (item) {
         return '<article class="acc-card">' +
