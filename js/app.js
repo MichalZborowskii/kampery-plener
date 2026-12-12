@@ -568,6 +568,16 @@
   /* ========================================================================
      GALLERY + LIGHTBOX (SUPPORTS REALIZACJE AND SERWIS GALLERY)
      ======================================================================== */
+  function formatPhotoCount(count) {
+    if (count === 1) return '1 zdjęcie';
+    var mod10 = count % 10;
+    var mod100 = count % 100;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) {
+      return count + ' zdjęcia';
+    }
+    return count + ' zdjęć';
+  }
+
   function initGallery() {
     var slot = byId('gallery-grid');
     var filterBar = byId('gallery-filter');
@@ -580,6 +590,7 @@
     var limit = parseInt(slot.dataset.limit || '0', 10);
     var currentFilter = 'all';
     var visibleItems = [];
+    var activeSlides = [];
 
     function render() {
       var list = itemsSource.filter(function (g) {
@@ -587,10 +598,17 @@
         return g.group === currentFilter;
       });
       visibleItems = limit > 0 ? list.slice(0, limit) : list;
+      slot.dataset.count = String(visibleItems.length);
 
       slot.innerHTML = visibleItems.map(function (item, idx) {
+        var countBadge = (Array.isArray(item.photos) && item.photos.length > 1)
+          ? '<span class="gallery-count-badge">' + escapeHtml(formatPhotoCount(item.photos.length)) + '</span>'
+          : '';
         return '<button type="button" class="gallery-card" data-gallery-idx="' + idx + '">' +
-          '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async">' +
+          '<div class="gallery-card-media">' +
+            '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async">' +
+            countBadge +
+          '</div>' +
           '<div class="gallery-card-meta">' +
             '<span class="gallery-card-tag">' + escapeHtml(item.groupLabel) + '</span>' +
             '<span class="gallery-card-title">' + escapeHtml(item.title) + '</span>' +
@@ -621,20 +639,40 @@
     var lastGalleryTrigger = null;
 
     function showSlide(idx) {
-      if (!visibleItems.length || !lb || !lbImg) return;
-      activeIdx = (idx + visibleItems.length) % visibleItems.length;
-      var item = visibleItems[activeIdx];
-      lbImg.src = item.src;
-      lbImg.alt = item.title;
+      if (!activeSlides.length || !lb || !lbImg) return;
+      activeIdx = (idx + activeSlides.length) % activeSlides.length;
+      var slide = activeSlides[activeIdx];
+      lbImg.src = slide.src;
+      lbImg.alt = slide.title;
       if (lbCaption) {
-        lbCaption.textContent = (activeIdx + 1) + ' / ' + visibleItems.length + ' - ' + item.title;
+        lbCaption.textContent = (activeIdx + 1) + ' / ' + activeSlides.length + ' - ' + slide.title;
       }
     }
 
-    function openLightbox(idx, triggerEl) {
+    function openLightbox(cardIdx, triggerEl) {
       if (!lb) return;
+      var clicked = visibleItems[cardIdx];
+      if (!clicked) return;
+
+      var startSlide = 0;
+      if (Array.isArray(clicked.photos) && clicked.photos.length) {
+        activeSlides = clicked.photos.map(function (p) {
+          var src = typeof p === 'string' ? p : p.src;
+          var cap = (p && typeof p === 'object' && p.caption) ? p.caption : '';
+          return {
+            src: src,
+            title: cap ? (clicked.title + ' - ' + cap) : clicked.title
+          };
+        });
+      } else {
+        activeSlides = visibleItems.map(function (it) {
+          return { src: it.src, title: it.title };
+        });
+        startSlide = cardIdx;
+      }
+
       lastGalleryTrigger = triggerEl || document.activeElement;
-      showSlide(idx);
+      showSlide(startSlide);
       lb.classList.add('is-open');
       lb.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -645,6 +683,7 @@
       if (!lb) return;
       lb.classList.remove('is-open');
       lb.setAttribute('aria-hidden', 'true');
+      activeSlides = [];
       if (lbImg) {
         lbImg.removeAttribute('src');
         lbImg.alt = '';

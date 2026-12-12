@@ -515,88 +515,81 @@ window.PLENER_DATA = {
 
   gallery: [
     {
-      id: 'g1',
+      id: 'r1',
       group: 'sprinter-4x4',
       groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - wyciągarka WARN, snorkel i listwa LED',
-      src: 'img/realizacje/sprinter-las-01.jpg'
+      title: 'Oliwkowy Mercedes Sprinter 319 CDI Pro 4x4 AWD - wersja wyprawowa',
+      src: 'img/realizacje/sprinter-las-01.jpg',
+      photos: [
+        { src: 'img/realizacje/sprinter-las-01.jpg', caption: 'Przód z wyciągarką WARN, snorkelem i listwą LED' },
+        { src: 'img/realizacje/sprinter-las-02.jpg', caption: 'Profil terenowy z oklejeniem topograficznym i oponami A/T' },
+        { src: 'img/realizacje/sprinter-las-03.jpg', caption: 'Tył z logotypem Plener i hakiem holowniczym' },
+        { src: 'img/realizacje/sprinter-las-04.jpg', caption: 'Detal przodu: wyciągarka WARN, snorkel i koła Yokohama A/T4' },
+        { src: 'img/realizacje/sprinter-las-05.jpg', caption: 'Ujęcie wyprawowe w lesie' }
+      ]
     },
     {
-      id: 'g2',
+      id: 'r2',
       group: 'sprinter-4x4',
       groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - profil terenowy z oklejeniem topograficznym',
-      src: 'img/realizacje/sprinter-las-02.jpg'
+      title: 'Szaroniebieski Mercedes Sprinter 319 CDI Pro 4x4 AWD - oklejenie Plener',
+      src: 'img/realizacje/sprinter2-04.jpg',
+      photos: [
+        { src: 'img/realizacje/sprinter2-04.jpg', caption: 'Konfiguracja z oponami BFGoodrich A/T, markizą i oklejeniem Plener' },
+        { src: 'img/realizacje/sprinter2-01.jpg', caption: 'Profil boczny z poszerzeniami karoserii i bagażnikiem dachowym' },
+        { src: 'img/realizacje/sprinter2-03.jpg', caption: 'Widok od strony kierowcy - poszerzenie sypialni i okna 50x50' },
+        { src: 'img/realizacje/sprinter2-02.jpg', caption: 'Egzemplarz przed aplikacją pakietu oklejenia i kół A/T' }
+      ]
     },
     {
-      id: 'g3',
+      id: 'r3',
       group: 'sprinter-4x4',
-      groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - tył z logotypem Plener i hakiem holowniczym',
-      src: 'img/realizacje/sprinter-las-03.jpg'
+      groupLabel: 'Mercedes Sprinter',
+      title: 'Grafitowy Mercedes Sprinter 319 CDI Pro - pełna zabudowa Moon Box IO',
+      src: 'img/interior/img-5798.jpg',
+      photos: [
+        { src: 'img/interior/img-5798.jpg', caption: 'Wrocławski Rynek - otwarta strefa wejściowa, markiza i oklejenie Plener' },
+        { src: 'img/interior/img-5686.jpg', caption: 'W trasie - grafitowy Mercedes Sprinter z oklejeniem Plener' },
+        { src: 'img/interior/img-5800.jpg', caption: 'Bagażnik z wysuwaną platformą i organizerami na drzwiach' },
+        { src: 'img/interior/img-5103.jpg', caption: 'Strefa sypialna z klimatyzacją Dometic i łóżkiem poprzecznym' },
+        { src: 'img/interior/img-5117.jpg', caption: 'Aluminiowe szafki górne Moon Box IO z dębowym frontem' }
+      ]
     },
     {
-      id: 'g4',
-      group: 'sprinter-4x4',
-      groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - detal przodu, wyciągarka WARN i koła A/T',
-      src: 'img/realizacje/sprinter-las-04.jpg'
-    },
-    {
-      id: 'g5',
-      group: 'sprinter-4x4',
-      groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - wersja wyprawowa w terenie',
-      src: 'img/realizacje/sprinter-las-05.jpg'
-    },
-    {
-      id: 'g6',
+      id: 'r4',
       group: 'man-fwd',
       groupLabel: 'MAN TGE 180',
-      title: 'MAN TGE 3.180 - zabudowa kampervan z poszerzeniami',
-      src: 'img/realizacje/man-01.jpg'
+      title: 'MAN TGE 3.180 - grafitowa zabudowa wyprawowa z poszerzeniami',
+      src: 'img/realizacje/man-01.jpg',
+      photos: [
+        { src: 'img/realizacje/man-01.jpg', caption: 'Profil boczny z poszerzeniami karoserii i oknami 50x50' },
+        { src: 'img/realizacje/man-02.jpg', caption: 'Widok od tyłu z bagażnikiem dachowym' },
+        { src: 'img/realizacje/man-03.jpg', caption: 'Przód pojazdu MAN TGE 3.180' },
+        { src: 'img/realizacje/man-04.jpg', caption: 'Gotowy egzemplarz przed halą warsztatową Plener' }
+      ]
     },
     {
-      id: 'g7',
-      group: 'man-fwd',
-      groupLabel: 'MAN TGE 180',
-      title: 'MAN TGE 3.180 - tylne okna 50x50 i bagażnik dachowy',
-      src: 'img/realizacje/man-02.jpg'
-    },
-    {
-      id: 'g8',
-      group: 'man-fwd',
-      groupLabel: 'MAN TGE 180',
-      title: 'MAN TGE 3.180 - przód pojazdu po zabudowie',
-      src: 'img/realizacje/man-03.jpg'
-    },
-    {
-      id: 'g9',
-      group: 'man-fwd',
-      groupLabel: 'MAN TGE 180',
-      title: 'MAN TGE 3.180 przed halą warsztatową Plener',
-      src: 'img/realizacje/man-04.jpg'
-    },
-    {
-      id: 'g10',
+      id: 'r5',
       group: 'man-fwd',
       groupLabel: 'MAN TGE 140',
-      title: 'MAN TGE 3.140 - srebrna zabudowa wyprawowa',
-      src: 'img/realizacje/man2-01.jpg'
+      title: 'MAN TGE 3.140 - srebrna zabudowa całoroczna',
+      src: 'img/realizacje/man2-01.jpg',
+      photos: [
+        { src: 'img/realizacje/man2-01.jpg', caption: 'Srebrny MAN TGE 3.140 - przód i profil boczny' },
+        { src: 'img/realizacje/man2-02.jpg', caption: 'Widok boczny z poszerzeniami i przyciemnianymi oknami' }
+      ]
     },
     {
-      id: 'g11',
-      group: 'man-fwd',
-      groupLabel: 'MAN TGE 140',
-      title: 'MAN TGE 3.140 - widok boczny z tylnymi oknami',
-      src: 'img/realizacje/man2-02.jpg'
-    },
-    {
-      id: 'g12',
-      group: 'sprinter-4x4',
-      groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - otwarty namiot dachowy',
-      src: 'img/realizacje/sprinter-01.jpg'
+      id: 'r6',
+      group: 'flota',
+      groupLabel: 'Flota Plener',
+      title: 'Wydane kampervany przed warsztatem we Wrocławiu',
+      src: 'img/realizacje/man2-04.jpg',
+      photos: [
+        { src: 'img/realizacje/man2-04.jpg', caption: 'MAN TGE 3.180 oraz dwa Mercedesy Sprinter 4x4 AWD przed wydaniem' },
+        { src: 'img/realizacje/man2-03.jpg', caption: 'Dwa Mercedesy Sprinter 4x4 AWD - wersja z otwartym namiotem dachowym i szaroniebieska' },
+        { src: 'img/realizacje/sprinter-03.jpg', caption: 'Otwarty namiot dachowy na Mercedesie Sprinterze 319 CDI 4x4 AWD' }
+      ]
     }
   ],
 

@@ -1967,6 +1967,16 @@ h4 {
   gap: 16px;
 }
 
+@media (min-width: 901px) {
+  .gallery-grid[data-count="2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid[data-count="1"] {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1981,6 +1991,10 @@ h4 {
 
 .gallery-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
   background: var(--dark-surface);
   border: 1px solid var(--dark-border);
   overflow: hidden;
@@ -1993,7 +2007,14 @@ h4 {
   border-color: var(--accent);
 }
 
+.gallery-card-media {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
 .gallery-card img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -2004,7 +2025,26 @@ h4 {
   transform: scale(1.03);
 }
 
+.gallery-count-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  background: rgba(12, 31, 18, 0.86);
+  border: 1px solid rgba(255, 103, 0, 0.65);
+  color: var(--dark-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
 .gallery-card-meta {
+  flex: 1;
   padding: 14px 16px;
   border-top: 1px solid var(--dark-border);
   display: flex;
