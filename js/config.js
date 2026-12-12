@@ -10,7 +10,7 @@ window.PLENER_CONFIG = {
     youtubeId: 'nM0BGEZJUaM',
     startSeconds: 5,
     videoTitle: 'Mercedes-Benz Sprinter 4x4 - prezentacja terenowo-zimowa',
-    posterImage: 'img/interior/img-5686.jpg'
+    posterImage: 'img/hero-sprinter-4x4.jpg'
   },
   vatRate: 0.23,
   contact: {

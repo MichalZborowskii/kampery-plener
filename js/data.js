@@ -518,36 +518,36 @@ window.PLENER_DATA = {
       id: 'g1',
       group: 'sprinter-4x4',
       groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - namiot dachowy',
-      src: 'img/realizacje/sprinter-01.jpg'
+      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - wyciągarka WARN, snorkel i listwa LED',
+      src: 'img/realizacje/sprinter-las-01.jpg'
     },
     {
       id: 'g2',
       group: 'sprinter-4x4',
       groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - profil terenowy z namiotem',
-      src: 'img/realizacje/sprinter-02.jpg'
+      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - profil terenowy z oklejeniem topograficznym',
+      src: 'img/realizacje/sprinter-las-02.jpg'
     },
     {
       id: 'g3',
       group: 'sprinter-4x4',
       groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - poszerzenia i bagażnik',
-      src: 'img/realizacje/sprinter2-01.jpg'
+      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - tył z logotypem Plener i hakiem holowniczym',
+      src: 'img/realizacje/sprinter-las-03.jpg'
     },
     {
       id: 'g4',
       group: 'sprinter-4x4',
       groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - na placu przed wydaniem',
-      src: 'img/realizacje/sprinter2-02.jpg'
+      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - detal przodu, wyciągarka WARN i koła A/T',
+      src: 'img/realizacje/sprinter-las-04.jpg'
     },
     {
       id: 'g5',
       group: 'sprinter-4x4',
       groupLabel: 'Mercedes Sprinter 4x4 AWD',
-      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - ujęcie boczne',
-      src: 'img/realizacje/sprinter2-03.jpg'
+      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - wersja wyprawowa w terenie',
+      src: 'img/realizacje/sprinter-las-05.jpg'
     },
     {
       id: 'g6',
@@ -594,9 +594,9 @@ window.PLENER_DATA = {
     {
       id: 'g12',
       group: 'sprinter-4x4',
-      groupLabel: 'Flota 4x4 i MAN',
-      title: 'Zestawienie gotowych realizacji Mercedes Sprinter 4x4 oraz MAN TGE',
-      src: 'img/realizacje/man2-04.jpg'
+      groupLabel: 'Mercedes Sprinter 4x4 AWD',
+      title: 'Mercedes Sprinter 319 CDI Pro 4x4 AWD - otwarty namiot dachowy',
+      src: 'img/realizacje/sprinter-01.jpg'
     }
   ],
 
